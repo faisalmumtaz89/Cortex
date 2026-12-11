@@ -4,6 +4,25 @@ What changed in each release of Cortex, newest first. The release workflow
 publishes a version's section as its release notes, and stops when a version
 has none. Releases before 2.0.9 are described on their GitHub release pages.
 
+## 2.0.17
+
+- `read_file` shows the model a PNG, JPEG, GIF or WebP image (up to
+  3.75 MB, recognised by its first bytes) as the picture itself, in the
+  turn it is read. Before, every binary file was refused, so a task whose
+  input is a picture could not be seen. An OpenAI-compatible server that
+  refuses (400 or 422) a request with an image in it, as servers for
+  text-only models do, is sent it once more without images, and the tool
+  result says so.
+- The system prompt and the review-changes skill say a command may need
+  the user's approval. Before, they said every command waits for it,
+  which is not so with `--full-auto`, in a headless run without it (the
+  command is refused), or under a saved "Allow always" rule.
+- The `bash` tool's description gives its default timeout (2 minutes)
+  and its maximum (10), says a command still running then is stopped,
+  and says to run a longer job in the background in a call of its own,
+  with its output in a file. The CLI guide says a background process
+  keeps running after Cortex exits.
+
 ## 2.0.16
 
 - `/clear` typed while a reply is running is refused, and says how to
